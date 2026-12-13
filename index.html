@@ -199,12 +199,6 @@ footer .end .o{-webkit-text-stroke:1.5px var(--y)}
    <h2 class="h"><span class="o">{Space}</span> = OK</h2>
    <p>Das Solaris steht seit 2007 für die Symbiose von Bar, Café und Club. Im Eingangsbereich des Offenen Kulturhauses gelegen sieht es sich sowohl als Anlaufstelle für das gemütliche Bier und erfrischende Cocktails am Abend als auch ausgelassene Tanzabende am Wochenende.</p>
    <p>Jeden Samstag gestalten lokale und internationale DJs das Musikprogramm. Von HipHop bis Techno präsentiert das Solaris Musikprogrammierung abseits des Mainstreams, ohne sich dabei selbst zu ernst zu nehmen.</p>
-   <dl class="kv">
-    <dt>seit</dt><dd>2007</dd>
-    <dt>Umbau</dt><dd>2017 · MarchGut</dd>
-    <dt>Plätze</dt><dd>70 innen · 80 Gastgarten <span class="chk">// ⚠ nur Tourismus-Eintrag</span></dd>
-    <dt>Rauchen</dt><dd>nein</dd>
-   </dl>
   </div>
   <div class="trip">
    <figure><img src="img/glas.jpg" alt="Kristallglas auf der Bar, Gegenlicht"></figure>
@@ -306,7 +300,7 @@ document.getElementById("feed").innerHTML=POSTS.map(p=>`<figure><div class="post
   <p><span class="${p.img?"wh":""}">}</span></p>
  </div></div><figcaption class="meta"><span>${String(p.n).padStart(2,"0")}.${p.m==="December"?"12":p.m==="November"?"11":"10"}.2026</span><span>${p.cap}</span></figcaption></figure>`).join("");
 
-const TODO=["Hausnummer OK-Platz 1 bestätigen","Telefon 0732 78 41 82 411 bestätigen","„jeden Samstag“ vs. Freitags-Termine","Plätze & Barzahlung (nur Tourismus-Quelle)","Bildrechte Shooting 09/2025 + Instagram-Fotos"];
+const TODO=["Hausnummer OK-Platz 1 bestätigen","Telefon 0732 78 41 82 411 bestätigen","„jeden Samstag“ vs. Freitags-Termine","Barzahlung (nur Tourismus-Quelle)","Bildrechte Shooting 09/2025 + Instagram-Fotos"];
 document.getElementById("todo").innerHTML=`<p><span style="color:#fff">// ⚠ offen vor Live-Gang (${TODO.length})</span></p>`+TODO.map(t=>`<p><span>// TODO: ${t}</span></p>`).join("");
 
 
