@@ -45,8 +45,10 @@ mark{transform-origin:0 50%;background:var(--k);color:var(--y);padding:0 .3ch;bo
 .hero .hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
 .hin{position:relative;width:100%}
 .tw{font-weight:700;font-size:clamp(40px,10vw,132px);letter-spacing:.04em}
-.tw p{line-height:1;grid-template-columns:2ch minmax(0,1fr)}
-.tw p::before{font-size:.3em;align-self:center;color:var(--mc)}
+.tw p{line-height:1;grid-template-columns:auto minmax(0,1fr);column-gap:.35ch}
+.tw p::before{content:none}
+.gn{font:700 .3em "Space Mono",monospace;color:var(--mc);background:none;border:0;padding:0;min-width:44px;min-height:44px;align-self:center;justify-self:end;cursor:pointer;text-align:end}
+.gn:hover,.gn:focus-visible{color:#000;background:var(--mc);outline:none;text-align:center}
 .tw .cur{background:var(--mc);height:.9em;width:.55em;vertical-align:-.08em;margin-inline-start:.06em}
 /* Sections */
 section{padding-block:clamp(48px,8vw,104px)}
@@ -140,7 +142,7 @@ footer .end .o{-webkit-text-stroke:1.5px var(--y)}
 <section class="hero">
  <img class="hbg" src="img/dj.jpg" alt="DJ an zwei Plattenspielern und Mixer im dunklen Solaris">
  <div class="wrap hin">
-  <div class="code tw"><p class="hl"><span><span id="typed"></span><span class="cur"></span></span></p></div>
+  <div class="code tw"><p class="hl"><button type="button" id="replay" class="gn" aria-label="Animation wiederholen">1</button><span><span id="typed"></span><span class="cur"></span></span></p></div>
  </div>
 </section>
 
@@ -253,8 +255,6 @@ for(let d=1;d<=31;d++){
 }
 document.getElementById("cal").innerHTML=h;
 
-const nx=EV.find(e=>e.d>=today)||EV[EV.length-1];
-document.getElementById("next").innerHTML=`<div class="code" style="--start:${nx.d-1}"><p class="hl"><span><mark>// ${MN} // ${wd(nx.d)}</mark></span></p><p><span class="wh">{LineUp} = {</span></p>${nx.who.map(w=>`<p><span class="ind2">${w}</span></p>`).join("")}<p><span class="wh">}</span></p></div>`;
 
 const TODO=["Hausnummer OK-Platz 1 bestätigen","Telefon 0732 78 41 82 411 bestätigen","„jeden Samstag“ vs. Freitags-Termine","Barzahlung (nur Tourismus-Quelle)","Bildrechte Shooting 09/2025 + Instagram-Fotos"];
 document.getElementById("todo").innerHTML=`<p><span style="color:#fff">// ⚠ offen vor Live-Gang (${TODO.length})</span></p>`+TODO.map(t=>`<p><span>// TODO: ${t}</span></p>`).join("");
@@ -266,14 +266,17 @@ const setM=m=>{const p=PAL[m];document.documentElement.style.setProperty("--mc",
 setM(now.getMonth()+1);
 
 const typed=document.getElementById("typed"),word="<Solaris>";
-if(matchMedia("(prefers-reduced-motion:reduce)").matches){typed.textContent=word}
-else{let i=0;const tick=()=>{typed.textContent=word.slice(0,++i);if(i<word.length)setTimeout(tick,110+Math.random()*120)};setTimeout(tick,700)}
+let tt=0;
+const type=(wait)=>{clearTimeout(tt);if(matchMedia("(prefers-reduced-motion:reduce)").matches){typed.textContent=word;return}
+ let i=0;typed.textContent="";const tick=()=>{typed.textContent=word.slice(0,++i);if(i<word.length)tt=setTimeout(tick,110+Math.random()*120)};tt=setTimeout(tick,wait)};
+type(700);
 
 /* Motion (motion.dev) */
 const MO=window.Motion;
 if(MO&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  const {animate,inView,scroll,stagger}=MO;
- animate(".hbg",{scale:[1.12,1],opacity:[0,.6]},{duration:1.8,ease:[.2,.7,.2,1]});
+ const heroIn=()=>animate(".hbg",{scale:[1.12,1],opacity:[0,.6]},{duration:1.8,ease:[.2,.7,.2,1]});heroIn();
+ window.__heroIn=heroIn;
  scroll(animate(".hbg",{y:["0%","18%"]},{ease:"linear"}),{target:document.querySelector(".hero"),offset:["start start","end start"]});
  scroll(animate(".hin",{y:[0,-80],opacity:[1,0]},{ease:"linear"}),{target:document.querySelector(".hero"),offset:["start start","end start"]});
  const prep=(sel,from)=>{for(const el of document.querySelectorAll(sel))Object.assign(el.style,from)};
@@ -290,6 +293,7 @@ if(MO&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
  prep(".visit>div",{opacity:0});
  inView(".visit",el=>{animate(el.children,{opacity:[0,1],y:[24,0]},{duration:.6,delay:stagger(.1)})},{amount:.3});
 }
+document.getElementById("replay").addEventListener("click",()=>{type(300);window.__heroIn&&window.__heroIn()});
 const tog=document.getElementById("tog");
 tog.addEventListener("click",()=>{const c=document.body.classList.toggle("clean");tog.textContent=c?"Prüfmarken zeigen":"Prüfmarken ausblenden";tog.setAttribute("aria-pressed",c)});
 }
