@@ -74,24 +74,6 @@ section{padding-block:clamp(48px,8vw,104px)}
 .side h3{font-size:15px;margin:0 0 8px;color:var(--y)}
 .side p{margin:0 0 22px}
 
-/* Feed archive */
-.feed{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.post{aspect-ratio:4/5;position:relative;overflow:hidden;padding:7% 6%;font-weight:700;font-size:clamp(9px,1.05vw,13.5px);line-height:1.3;display:flex;flex-direction:column}
-.post .code p{column-gap:1.4ch;grid-template-columns:2.4ch minmax(0,1fr)}
-.post .t{font-size:1.35em}
-.post .sp{flex:1}
-.post img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.post>*{position:relative;z-index:1}
-.p-or{background:#000;color:var(--or)}.p-or mark{background:var(--or);color:#000;display:block}.p-or .wh{color:#ddd}
-.p-pk{background:var(--pk);color:var(--rd)}.p-pk mark{background:var(--rd);color:var(--pk);display:block}
-.p-bw{background:#000;color:#fff}.p-bw mark{background:#fff;color:#000;display:block}.p-bw .gr{color:#888}
-.p-ye{background:#fff35a;color:#0b0b0b}.p-ye mark{display:block;background:#0b0b0b;color:#fff35a}
-.meta{display:flex;justify-content:space-between;font-size:13px;opacity:.65;margin-top:8px;gap:8px;flex-wrap:wrap}
-.feedwrap figure{margin:0}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 26px;font-size:14px}
-.legend button{font:inherit;color:inherit;background:none;border:2px solid transparent;min-height:44px;padding:0 10px;cursor:pointer}.legend button[aria-pressed=true]{border-color:currentColor}.legend button:focus-visible{outline:3px solid var(--rd)}
-.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-inline-end:6px}
-
 /* Space / art */
 .space{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
 .space .txt{font-size:17px;max-width:60ch}
@@ -135,8 +117,6 @@ footer .end .o{-webkit-text-stroke:1.5px var(--y)}
 @media(max-width:900px){
  .hero .wrap,.prog,.space{grid-template-columns:minmax(0,1fr)}
  .side{border:0;padding:0;border-top:1px solid #2a2a2a;padding-top:24px}
- .feed{grid-template-columns:repeat(2,minmax(0,1fr))}
- .post{font-size:clamp(9px,2.3vw,14px)}
  .visit{grid-template-columns:minmax(0,1fr)}
  .shot{aspect-ratio:1/1}
 }
@@ -149,7 +129,6 @@ footer .end .o{-webkit-text-stroke:1.5px var(--y)}
   <a href="#top" aria-label="Solaris Start"><svg class="logo" viewBox="14.7 -54.7 270.5 54.7" aria-hidden="true"><path d="M74.9-54.3Q68.2-54.3 64.1-48.8Q60.0-43.3 60.0-30.6Q60.0-17.9 64.1-12.4Q68.2-6.8 74.9-6.8Q81.5-6.8 85.7-12.4Q89.8-17.9 89.8-30.6Q89.8-43.2 85.7-48.7Q81.5-54.3 74.9-54.3ZM74.9-14.5Q71.7-14.5 70.3-18.5Q68.8-22.5 68.8-30.6Q68.8-38.6 70.2-42.5Q71.6-46.5 74.9-46.5Q78.1-46.5 79.5-42.5Q80.9-38.6 80.9-30.6Q80.9-22.5 79.5-18.5Q78.1-14.5 74.9-14.5ZM114.1-14.6L114.1-53.7L105.3-53.7L105.3-7.3L127.0-7.3L127.0-14.6L114.1-14.6ZM213.4-39.0Q213.4-46.9 209.6-50.3Q205.8-53.7 199.3-53.7L187.9-53.7L187.9-7.3L196.5-7.3L196.5-23.9L199.6-23.9L213.0 0L222.3 0L207.4-26.5Q210.9-28.5 212.2-32.0Q213.4-35.5 213.4-39.0ZM199.3-31.0L196.5-31.0L196.5-46.2L199.1-46.2Q202.1-46.2 203.4-44.7Q204.8-43.2 204.8-38.8Q204.8-34.3 203.5-32.6Q202.1-31.0 199.3-31.0ZM234.1-7.3L234.1-53.7L242.9-53.7L242.9-7.3L234.1-7.3ZM161.1-54.1L152.4-54.1L142.2-7.5L149.8-7.5L151.8-18.0L160.7-18.0L162.8-7.5L171.4-7.5L161.1-54.1ZM159.7-24.0L152.8-24.0L156.5-42.7L159.7-24.0ZM267.2-43.4Q267.2-45.1 268.0-46.1Q268.8-47.1 270.3-47.3Q270.4-47.3 270.5-47.3Q270.6-47.3 270.7-47.3Q272.4-47.3 273.6-46.3Q274.9-45.4 275.5-43.9L275.5-43.8L283.3-46.0Q281.7-49.7 278.7-52.2Q275.7-54.7 270.9-54.7Q265.7-54.7 262.1-51.5Q258.5-48.3 258.5-42.9Q258.5-38.1 261.3-34.9Q264.2-31.5 267.6-29.0Q271.0-26.5 273.8-24.0Q276.7-21.7 276.7-18.8Q276.7-17.1 275.7-15.8Q274.7-14.5 272.5-14.5L271.8-14.5Q269.5-14.5 267.9-16.0Q266.3-17.6 265.7-20.6L257.9-18.6Q259.0-13.6 262.4-10.4Q265.7-7.1 271.7-7.1L272.5-7.1Q278.2-7.1 281.7-10.5Q285.3-13.9 285.3-19.2Q285.3-24.0 282.4-27.3Q279.6-30.6 276.2-33.2Q272.9-35.7 270.0-38.1Q267.2-40.4 267.2-43.4ZM29.5-43.4Q29.5-45.1 30.4-46.1Q31.3-47.2 33.0-47.1Q34.6-47.1 35.8-46.2Q37.1-45.3 37.7-43.8L45.6-45.9Q43.9-49.8 41.0-52.2Q38.1-54.7 33.3-54.7Q27.6-54.7 24.3-51.5Q20.9-48.3 20.9-42.8Q20.9-38.0 23.6-34.8Q26.5-31.6 29.8-29.1Q33.2-26.5 36.0-24.2Q38.8-21.9 38.8-18.8Q38.8-17.2 37.8-16.0Q36.8-14.7 34.6-14.7L16.8-14.7L14.7-7.2L34.6-7.2Q40.3-7.2 43.8-10.6Q47.4-14.0 47.4-19.3Q47.4-24.2 44.5-27.4Q41.8-30.7 38.4-33.2Q35.1-35.7 32.2-38.1Q29.5-40.4 29.5-43.4Z"/></svg></a>
   <nav aria-label="Hauptnavigation">
     <a href="#program"><span>{</span>Program<span>}</span></a>
-    <a href="#archiv"><span>{</span>Archiv<span>}</span></a>
     <a href="#space"><span>{</span>Space<span>}</span></a>
     <a href="#container"><span>{</span>Container<span>}</span></a>
     <a href="#visit"><span>{</span>Visit<span>}</span></a>
@@ -184,14 +163,6 @@ footer .end .o{-webkit-text-stroke:1.5px var(--y)}
  </div>
 </section>
 
-<section id="archiv" class="y">
- <div class="wrap feedwrap">
-  <h2 class="h"><span class="o">{Archiv}</span> = git log</h2>
-  <div class="legend" id="legend"></div>
-  <div class="feed" id="feed"></div>
-  <p class="note">Nachgebaut aus den Instagram-Posts von @solarislinz. Die Website nimmt automatisch die Farbe des aktuellen Monats; zum Testen oben eine Farbe antippen. ✓ = Farbe aus dem Feed, die übrigen Monate sind Vorschläge.</p>
- </div>
-</section>
 
 <section id="space">
  <div class="wrap space">
@@ -283,23 +254,6 @@ document.getElementById("cal").innerHTML=h;
 const nx=EV.find(e=>e.d>=today)||EV[EV.length-1];
 document.getElementById("next").innerHTML=`<div class="code" style="--start:${nx.d-1}"><p class="hl"><span><mark>// ${MN} // ${wd(nx.d)}</mark></span></p><p><span class="wh">{LineUp} = {</span></p>${nx.who.map(w=>`<p><span class="ind2">${w}</span></p>`).join("")}<p><span class="wh">}</span></p></div>`;
 
-const POSTS=[
- {c:"p-or",img:"img/dj.jpg",n:10,m:"October",t:"SERIOUS STANDARD",lu:["Michael Wagner // Kema"],cap:"Program Oct/26"},
- {c:"p-pk",n:31,m:"October",t:"SCHMUSN Pink Pony Club",lu:["Florian Loveshack","Jean et Pierre"],cap:"SAT 31/10"},
- {c:"p-bw",n:28,m:"November",t:"FORMULA SERIES",lu:["Pulsinger/Irl LIVE <span class='gr'>// Big Beak Rec.</span>","Moogle <span class='gr'>// Bebop Rodeo</span>"],cap:"Program 11/26"},
- {c:"p-ye",n:5,m:"December",t:"CONNECTING PEOPLE Takeover",lu:["maximo","Leon Diamant"],cap:"Program 12/26"}
-];
-document.getElementById("feed").innerHTML=POSTS.map(p=>`<figure><div class="post ${p.c}">${p.img?`<img src="${p.img}" alt="" style="opacity:.55">`:""}
- <div class="code" style="--start:${Math.max(0,p.n-8)}">
-  ${p.img?"":`<p><span>&lt;Solaris</span></p><p><span class="ind1">{Program} = {</span></p><p><span class="ind1 t">// ${p.t} }</span></p><p><span>&gt;</span></p>`}
- </div><div class="sp"></div>
- <div class="code" style="--start:${p.n-1}">
-  <p class="hl"><span><mark>// ${p.m} // Saturday</mark></span></p>
-  <p><span class="${p.img?"wh":""}">{LineUp} = {</span></p>
-  ${p.lu.map(l=>`<p><span class="ind2">${l}</span></p>`).join("")}
-  <p><span class="${p.img?"wh":""}">}</span></p>
- </div></div><figcaption class="meta"><span>${String(p.n).padStart(2,"0")}.${p.m==="December"?"12":p.m==="November"?"11":"10"}.2026</span><span>${p.cap}</span></figcaption></figure>`).join("");
-
 const TODO=["Hausnummer OK-Platz 1 bestätigen","Telefon 0732 78 41 82 411 bestätigen","„jeden Samstag“ vs. Freitags-Termine","Barzahlung (nur Tourismus-Quelle)","Bildrechte Shooting 09/2025 + Instagram-Fotos"];
 document.getElementById("todo").innerHTML=`<p><span style="color:#fff">// ⚠ offen vor Live-Gang (${TODO.length})</span></p>`+TODO.map(t=>`<p><span>// TODO: ${t}</span></p>`).join("");
 
@@ -307,8 +261,6 @@ document.getElementById("todo").innerHTML=`<p><span style="color:#fff">// ⚠ of
 const PAL={1:["#6fe3ff","#000","Jan · Cyan"],2:["#ffb3df","#ff0f4f","Feb · Pink"],3:["#c7a6ff","#000","Mär · Lila"],4:["#ff0f4f","#fff","Apr · Rot"],5:["#b8f25a","#000","Mai · Lime"],6:["#ffb3df","#000","Jun · Rosa"],7:["#ffd400","#000","Jul · Gold"],8:["#6fe3ff","#000","Aug · Cyan"],9:["#e9c46a","#000","Sep · Container-Gold"],10:["#f0662a","#000","Okt · Orange"],11:["#ffffff","#000","Nov · Weiß"],12:["#fff35a","#0b0b0b","Dez · Gelb"]};
 const FEED=[10,11,12];
 const setM=m=>{const p=PAL[m];document.documentElement.style.setProperty("--mc",p[0]);document.documentElement.style.setProperty("--mi",p[1]);for(const b of document.querySelectorAll("#legend button"))b.setAttribute("aria-pressed",b.dataset.m==m)};
-document.getElementById("legend").innerHTML=Object.entries(PAL).map(([m,p])=>`<button type="button" data-m="${m}" aria-pressed="false"><i style="background:${p[0]};outline:2px solid ${p[1]}"></i>${p[2]}${FEED.includes(+m)?" ✓":""}</button>`).join("");
-document.getElementById("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setM(b.dataset.m)});
 setM(now.getMonth()+1);
 
 const typed=document.getElementById("typed"),word="<Solaris>";
