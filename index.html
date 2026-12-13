@@ -38,7 +38,7 @@ nav a span{color:var(--y)}nav a:hover span{color:var(--k)}
 .code p.hl::before{opacity:1;font-weight:700}
 .code p>span{display:block}
 .ind1{padding-inline-start:2ch}.ind2{padding-inline-start:4ch}.ind3{padding-inline-start:6ch}
-mark{background:var(--k);color:var(--y);padding:0 .3ch;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark{transform-origin:0 50%;background:var(--k);color:var(--y);padding:0 .3ch;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 
 /* Hero */
 .hero{position:relative;background:#000;color:var(--mc);padding:0;height:clamp(420px,86vh,860px);overflow:hidden;display:flex;align-items:center}
@@ -87,6 +87,7 @@ section{padding-block:clamp(48px,8vw,104px)}
 
 /* Container */
 .cont{position:relative;background:#000}
+.cont{overflow:hidden}
 .cont img{width:100%;height:clamp(340px,58vw,720px);object-fit:cover;opacity:.85}
 .cont .box{position:absolute;left:0;right:0;bottom:0;padding-block:clamp(20px,4vw,48px);background:linear-gradient(transparent,rgba(0,0,0,.85) 30%)}
 .cont .h{color:#e9c46a}
@@ -226,6 +227,7 @@ footer .end .o{-webkit-text-stroke:1.5px var(--y)}
 
 <button class="tog" id="tog" type="button" aria-pressed="false">Prüfmarken ausblenden</button>
 
+<script src="vendor/motion.js"></script>
 <script>
 {
 const EV=[
@@ -266,6 +268,28 @@ setM(now.getMonth()+1);
 const typed=document.getElementById("typed"),word="<Solaris>";
 if(matchMedia("(prefers-reduced-motion:reduce)").matches){typed.textContent=word}
 else{let i=0;const tick=()=>{typed.textContent=word.slice(0,++i);if(i<word.length)setTimeout(tick,110+Math.random()*120)};setTimeout(tick,700)}
+
+/* Motion (motion.dev) */
+const MO=window.Motion;
+if(MO&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ const {animate,inView,scroll,stagger}=MO;
+ animate(".hbg",{scale:[1.12,1],opacity:[0,.6]},{duration:1.8,ease:[.2,.7,.2,1]});
+ scroll(animate(".hbg",{y:["0%","18%"]},{ease:"linear"}),{target:document.querySelector(".hero"),offset:["start start","end start"]});
+ scroll(animate(".hin",{y:[0,-80],opacity:[1,0]},{ease:"linear"}),{target:document.querySelector(".hero"),offset:["start start","end start"]});
+ const prep=(sel,from)=>{for(const el of document.querySelectorAll(sel))Object.assign(el.style,from)};
+ prep("section:not(.hero) .h",{opacity:0});
+ inView("section:not(.hero) .h",el=>{animate(el,{opacity:[0,1],x:[-28,0]},{duration:.7,ease:[.2,.7,.2,1]})},{amount:.6});
+ prep("#cal p",{opacity:0});
+ inView("#cal",el=>{
+  animate(el.querySelectorAll("p"),{opacity:[0,1]},{duration:.25,delay:stagger(.025)});
+  animate(el.querySelectorAll("mark"),{scaleX:[0,1]},{duration:.5,delay:stagger(.12,{startDelay:.3}),ease:[.7,0,.2,1]});
+ },{amount:.15});
+ prep(".trip figure",{opacity:0});
+ inView(".trip",el=>{animate(el.querySelectorAll("figure"),{opacity:[0,1],y:[40,0]},{duration:.8,delay:stagger(.12)})},{amount:.3});
+ scroll(animate(".cont img",{y:["-8%","8%"]},{ease:"linear"}),{target:document.querySelector(".cont"),offset:["start end","end start"]});
+ prep(".visit>div",{opacity:0});
+ inView(".visit",el=>{animate(el.children,{opacity:[0,1],y:[24,0]},{duration:.6,delay:stagger(.1)})},{amount:.3});
+}
 const tog=document.getElementById("tog");
 tog.addEventListener("click",()=>{const c=document.body.classList.toggle("clean");tog.textContent=c?"Prüfmarken zeigen":"Prüfmarken ausblenden";tog.setAttribute("aria-pressed",c)});
 }

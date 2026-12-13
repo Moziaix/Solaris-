@@ -1,0 +1,23 @@
+{
+  "name": "solaris-",
+  "version": "1.0.0",
+  "description": "A cool bar in Linz",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Moziaix/solaris-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Moziaix/solaris-/issues"
+  },
+  "homepage": "https://github.com/Moziaix/solaris-#readme",
+  "dependencies": {
+    "motion": "14.14.0"
+  }
+}
